@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymFlow Pro - Workout Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-section">
+                <div class="logo">
+                    <i class="fas fa-dumbbell"></i>
+                    <span>GymFlow Pro</span>
+                </div>
+                <p class="tagline">Elevate your fitness journey</p>
+            </div>
+            <div class="nav-section">
+                <div class="view-toggle">
+                    <button class="view-btn active" id="dayView">Day View</button>
+                    <button class="view-btn" id="weekView">Week View</button>
+                </div>
+                <div class="progress-indicator">
+                    <span id="progressText">0/22 exercises completed</span>
+                </div>
+                <button class="share-btn">
+                    <i class="fas fa-share"></i> Share
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Sidebar - Weekly Plan -->
+            <aside class="sidebar">
+                <h2 class="sidebar-title">Weekly Plan</h2>
+                <div class="week-days" id="weekDays">
+                    <div class="day-card active" data-day="monday">
+                        <div class="day-header">
+                            <i class="fas fa-calendar-day"></i>
+                            <span class="day-name">Monday</span>
+                        </div>
+                        <div class="workout-info">
+                            <h3 class="workout-title">Chest & Triceps</h3>
+                            <div class="workout-details">
+                                <span class="duration">60 min</span>
+                                <span class="exercise-count">4 exercises</span>
+                            </div>
+                        </div>
+                        <div class="progress">
+                            <span class="progress-text">0/4</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="day-card" data-day="tuesday">
+                        <div class="day-header">
+                            <i class="fas fa-calendar-day"></i>
+                            <span class="day-name">Tuesday</span>
+                        </div>
+                        <div class="workout-info">
+                            <h3 class="workout-title">Back & Biceps</h3>
+                            <div class="workout-details">
+                                <span class="duration">70 min</span>
+                                <span class="exercise-count">5 exercises</span>
+                            </div>
+                        </div>
+                        <div class="progress">
+                            <span class="progress-text">0/5</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="day-card" data-day="wednesday">
+                        <div class="day-header">
+                            <i class="fas fa-calendar-day"></i>
+                            <span class="day-name">Wednesday</span>
+                        </div>
+                        <div class="workout-info">
+                            <h3 class="workout-title">Rest or Cardio</h3>
+                            <div class="workout-details">
+                                <span class="duration">30 min</span>
+                                <span class="exercise-count">2 exercises</span>
+                            </div>
+                        </div>
+                        <div class="progress">
+                            <span class="progress-text">0/2</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="day-card" data-day="thursday">
+                        <div class="day-header">
+                            <i class="fas fa-calendar-day"></i>
+                            <span class="day-name">Thursday</span>
+                        </div>
+                        <div class="workout-info">
+                            <h3 class="workout-title">Legs & Shoulders</h3>
+                            <div class="workout-details">
+                                <span class="duration">75 min</span>
+                                <span class="exercise-count">6 exercises</span>
+                            </div>
+                        </div>
+                        <div class="progress">
+                            <span class="progress-text">0/6</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="day-card" data-day="friday">
+                        <div class="day-header">
+                            <i class="fas fa-calendar-day"></i>
+                            <span class="day-name">Friday</span>
+                        </div>
+                        <div class="workout-info">
+                            <h3 class="workout-title">Full Body</h3>
+                            <div class="workout-details">
+                                <span class="duration">90 min</span>
+                                <span class="exercise-count">8 exercises</span>
+                            </div>
+                        </div>
+                        <div class="progress">
+                            <span class="progress-text">0/8</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="day-card" data-day="saturday">
+                        <div class="day-header">
+                            <i class="fas fa-calendar-day"></i>
+                            <span class="day-name">Saturday</span>
+                        </div>
+                        <div class="workout-info">
+                            <h3 class="workout-title">Core & Cardio</h3>
+                            <div class="workout-details">
+                                <span class="duration">45 min</span>
+                                <span class="exercise-count">4 exercises</span>
+                            </div>
+                        </div>
+                        <div class="progress">
+                            <span class="progress-text">0/4</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="day-card" data-day="sunday">
+                        <div class="day-header">
+                            <i class="fas fa-calendar-day"></i>
+                            <span class="day-name">Sunday</span>
+                        </div>
+                        <div class="workout-info">
+                            <h3 class="workout-title">Rest Day</h3>
+                            <div class="workout-details">
+                                <span class="duration">0 min</span>
+                                <span class="exercise-count">0 exercises</span>
+                            </div>
+                        </div>
+                        <div class="progress">
+                            <span class="progress-text">0/0</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Right Content - Exercise Details -->
+            <section class="content">
+                <div class="day-header-info">
+                    <h1 id="currentDay">Monday</h1>
+                    <h2 id="currentWorkout">Chest & Triceps</h2>
+                    <p class="duration-info">Duration: <span id="currentDuration">60 min</span></p>
+                </div>
+
+                <button class="add-exercise-btn" id="addExerciseBtn">
+                    <i class="fas fa-plus"></i> Add Exercise
+                </button>
+
+                <div class="exercises-list" id="exercisesList">
+                    <!-- Exercises will be dynamically added here -->
+                </div>
+
+                <div class="summary">
+                    <div class="summary-item">
+                        <span class="summary-label">Total Sets:</span>
+                        <span class="summary-value" id="totalSets">13</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Exercises:</span>
+                        <span class="summary-value" id="totalExercises">4</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Completed:</span>
+                        <span class="summary-value" id="completedExercises">0/4</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Adding/Editing Exercise -->
+    <div class="modal" id="exerciseModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add Exercise</h3>
+                <button class="close-btn" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="exerciseForm">
+                <div class="form-group">
+                    <label for="exerciseName">Exercise Name</label>
+                    <input type="text" id="exerciseName" required>
+                </div>
+                <div class="form-group">
+                    <label for="exerciseDescription">Description</label>
+                    <textarea id="exerciseDescription" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="exerciseSets">Sets</label>
+                        <input type="number" id="exerciseSets" min="1" value="3" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="exerciseReps">Reps</label>
+                        <input type="text" id="exerciseReps" placeholder="e.g., 8-10" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="exerciseRest">Rest (s)</label>
+                        <input type="number" id="exerciseRest" min="0" value="60" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="exerciseMuscle">Muscle Group</label>
+                        <select id="exerciseMuscle">
+                            <option value="Chest">Chest</option>
+                            <option value="Back">Back</option>
+                            <option value="Legs">Legs</option>
+                            <option value="Shoulders">Shoulders</option>
+                            <option value="Arms">Arms</option>
+                            <option value="Core">Core</option>
+                            <option value="Cardio">Cardio</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="exerciseDifficulty">Difficulty</label>
+                        <select id="exerciseDifficulty">
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn-save">Save Exercise</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
